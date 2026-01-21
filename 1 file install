@@ -1,0 +1,30 @@
+{
+  "name": "tiktok-webhook",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "next": "14.2.5",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  }
+}
+/** @type {import('next').NextConfig} */
+const nextConfig = {};
+export default nextConfig;
+export async function POST(req) {
+  const bodyText = await req.text(); // keep raw text (good for signature verification)
+  console.log("TikTok webhook hit:", bodyText);
+
+  // TODO: verify signature + handle challenge if TikTok requires it for your product
+  return new Response("ok", { status: 200 });
+}
+
+export async function GET() {
+  // Sometimes platforms ping with GET for health checks
+  return new Response("ok", { status: 200 });
+}
